@@ -47,28 +47,35 @@
 \newcommand{\G}{\Gamma}
 \newcommand{\eqd}{\stackrel{\rm d}{=}}
 \newcommand{\sli}{\C\setminus[1,\infty)}
-\hypersetup{pdftitle={A Gaussian superdiffusive limit for an unbalanced step-reinforced walk},pdfauthor={Zhouding Liu}}
-\title[A Gaussian superdiffusive limit]{A Gaussian superdiffusive limit\\ for an unbalanced step-reinforced walk}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calR}{\mathcal R}
+\hypersetup{pdftitle={Gaussian superdiffusion with fresh innovations and sign reversals},pdfauthor={Zhouding Liu}}
+\title[Gaussian superdiffusion with fresh innovations]{Gaussian superdiffusion with fresh innovations\\ and sign reversals}
 \subjclass[2020]{Primary 60G50, 60E05. Secondary 44A60, 60E07}
-\keywords{Elephant random walk, step reinforcement, Gaussian law, moment problem, stable distribution, multiplicative factorization}
+\keywords{Elephant random walk, step reinforcement, Gaussian law, moment problem, positive stable law, multiplicative factorization}
 \begin{document}
 \begin{abstract}
 We disprove the non-Gaussianity conjecture of Aguech, Ben Hariz, El
-Machkouri and Faouzi for the model as stated. With full reinforcement
-and a copying probability sufficiently close to one, a symmetric initial
-step with moments of every order makes the almost sure superdiffusive
-limit exactly standard normal. We construct the initial law by factoring
-the even moments of the elephant random walk and solving a convolution
-equation on the logarithmic scale. Near the full copying endpoint the
-normalized even coefficients form a Hausdorff moment sequence, whereas
-the full sequence fails the Hamburger moment condition throughout the
-superdiffusive range.
+Machkouri and Faouzi on an open set of parameters. A step-reinforced walk
+can draw new steps, copy previous steps and reverse their signs, all with
+positive probabilities, and have an exactly standard normal almost sure
+limit under superdiffusive scaling. For each pair of parameters sufficiently
+close to full copying we construct the unique centered innovation law giving
+this limit. It is symmetric, absolutely continuous and has all moments.
+A change of variable for Cauchy transforms accounts for the new steps.
+A multiplicative factorization of the absolute elephant limit accounts for
+the sign reversals. We also rule out the corresponding factorization of
+the signed limit throughout the superdiffusive range.
 \end{abstract}
 \maketitle
 
-\section{The question and the counterexample}
+\section{The question and the answer}
 
-In the walk of Aguech, Ben Hariz, El Machkouri and Faouzi
+In the model of Aguech, Ben Hariz, El Machkouri and Faouzi
 \cite[(1.1)]{ABEF}, the first step is $X_1=\xi_1$. At time $n+1$
 one chooses a uniform index $J_n$ from $\{1,\ldots,n\}$ and takes
 \[
@@ -79,91 +86,459 @@ one chooses a uniform index $J_n$ from $\{1,\ldots,n\}$ and takes
  \xi_{n+1}&\text{with probability }1-\alpha .
  \end{cases}
 \]
-All new choices are independent, and the $\xi_i$ are i.i.d.\ and independent
-of the choices. Put $T_n=\sum_{i=1}^n X_i$ and $a=(2p-1)\alpha$.
-For $1/2<a<1$ and $\E\xi_1^2<\infty$, their Theorem~3 gives the almost
-sure limit
+All new choices are independent, and the innovations $\xi_i$ are i.i.d.\
+and independent of the choices. Write
 \[
- n^{-a}\left(T_n-n\frac{1-\alpha}{1-a}\E\xi_1\right)\longrightarrow L .
+ T_n=\sum_{i=1}^n X_i,\qquad r=2p-1,\qquad a=\alpha r.
+\]
+For $1/2<a<1$ and $\E\xi_1^2<\infty$, their Theorem~3 gives
+\[
+ n^{-a}\left(T_n-n\frac{1-\alpha}{1-a}\E\xi_1\right)
+ \longrightarrow L\qquad\text{almost surely}.
 \]
 They conjecture in Remark~2 that $L$ is non-Gaussian whenever
 $\Var(\xi_1)>0$.
 
 \begin{theorem}\label{main}
-There exists $a_0\in(1/2,1)$ such that for each $a_0<a<1$, the model
-with $\alpha=1$ and $p=(1+a)/2$ admits a symmetric, absolutely continuous
-law of $\xi_1$ with finite moments of every positive order for which
+There is $\eta>0$ such that for
+\[
+ 1-\eta<\alpha\le1,\qquad 1-\eta<r\le1,\qquad (\alpha,r)\ne(1,1),
+\]
+there exists a unique centered, square-integrable innovation law for which
 \[
  n^{-a}T_n\longrightarrow L\quad\text{almost surely},\qquad
  L\sim N(0,1).
 \]
-The law of $|\xi_1|$ giving this limit is unique.
+The law is symmetric and absolutely continuous, has unbounded support
+and has finite moments of every positive order.
 \end{theorem}
 
-The conjecture includes $\alpha=1$ and excludes $a=1$. In our example the
-absolute size of every step is fixed by the first draw, and each later step
-has a positive chance of reversing the sampled sign. Our argument leaves open whether the conjecture holds with
-$0<\alpha<1$, where fresh step sizes keep entering the walk.
+In particular both $1-\alpha$ and $\alpha(1-p)$ may be strictly positive.
+The conclusion also covers the positively step-reinforced walk ($p=1$)
+and the walk with a single random initial magnitude ($\alpha=1$).
+In the latter case $L=\xi_1Y_r$, with $Y_r$ the independent limit of
+the ordinary elephant walk started at $+1$. With fresh innovations this
+product identity disappears.
 
-Let $Y_a$ denote the limit of the ordinary elephant walk started at $+1$
-with copying probability $(1+a)/2$. Using the same indices and signs in
-both walks gives
-\begin{equation}\label{factor}
- L=\xi_1 Y_a,\qquad \xi_1\ \text{independent of }Y_a .
+The first part of the proof works backwards from a prescribed law of $L$.
+Splitting the random recursive tree at its first edge gives an identity
+of formal moment series. To realize the Gaussian target we need two
+positive measures. The first comes from inverting a change of variable
+in a Cauchy transform. Positivity at large arguments requires a relative
+estimate, since the density there is exponentially small. The second
+comes from dividing out a factor associated with the elephant walk.
+On the logarithmic scale its decay rate coincides with that of the
+density being divided. We remove this common exponential term before
+inverting a small perturbation. The two operations correspond to the
+parameters $\alpha$ and $r$, respectively.
+
+\section{Moment identities and uniqueness}\label{tree}
+
+Let $\mu$ be a centered innovation law. Conditional on $X_1=x$ denote the
+limit by $L_x$ and let the transition operator from parent to child be
+\[
+ \calP f(x)=\alpha p f(x)+\alpha(1-p) f(-x)+(1-\alpha)\int f\,\dd\mu .
+\]
+If $\mu$ has a finite absolute moment of order $k\ge2$, the scaled sums
+converge in $L^k$ as well, also for fixed $x$. Indeed,
+$c_n T_n$, with $c_n=\G(n)\G(1+a)/\G(n+a)$, is a martingale.
+Its differences from time $n$ to $n+1$ have $L^k$ norm at most
+$2c_{n+1}(|x|+\|\xi_1\|_k)$, since each step is up to sign either the root
+or an independent innovation selected by the tree. The martingale moment
+inequality and $\sum_n c_n^2<\infty$ give the claim. In particular
+\begin{equation}\label{mean}
+ \E L_x=x/\G(1+a).
 \end{equation}
-Thus the problem is whether the non-Gaussian variable $Y_a$ can occur
-as an independent factor of a normal variable. Division of even moments
-determines a candidate for the law of the initial step. The difficulty is
-positivity. Even if a signed measure in this calculation has very small
-total variation away from a single atom, division by it can change the
-sign of a density far out in the tail. We isolate the leading exponential
-term on the logarithmic scale and invert that term exactly. The remaining
-perturbation has a faster exponential decay.
 
-\section{The moment coefficients}
+Suppose for now that $\mu$ has all moments. Introduce the formal series
+\[
+ F_x(t)=\sum_{j\ge0}m_j(x)(\I t)^j,\qquad
+ m_j(x)=\frac{\G(1+aj)}{j!}\E L_x^j,\qquad
+ g(t)=\int F_x(t)\,\mu(\dd x).
+\]
+We have $m_0(x)=1$, $m_1(x)=x$ and
+\begin{equation}\label{treeeq}
+ F_x+atF'_x=F_x\calP F_\cdot(x).
+\end{equation}
+To see this, delete the edge from vertex 1 to vertex 2 in the recursive
+tree whose parent choices are the $J_n$. The two sizes start at $(1,1)$
+and each new vertex joins a side with probability proportional to its size.
+Thus the first size is uniform on $\{1,\ldots,n-1\}$ by induction.
+Given the side choices, parents are uniform within their sides.
+The subtrees, relabelled in birth order, are independent given their
+roots and sizes. The second root has transition law $\calP(x,\cdot)$.
+At the limit, the two independent subtree sums given roots $x,y$ have
+weights $U^a,(1-U)^a$, where $U$ is independent uniform on $[0,1]$.
+This follows by coupling the sizes with a uniform variable and using
+the two independent infinite trees. In the moment expansion the beta
+integral for the term of orders $l,j-l$ is
+$\G(1+al)\G(1+a(j-l))/\G(2+aj)$. This proves \eqref{treeeq}.
+
+For $j\ge2$ we obtain
+\begin{equation}\label{rec}
+ (aj I-\calP)m_j=\sum_{l=1}^{j-1}m_l\calP m_{j-l}.
+\end{equation}
+The operator is invertible on $L^1(\mu)$ when $\mu$ is symmetric.
+More generally one can use $L^1((\mu+\check\mu)/2)$ with
+$\check\mu$ the reflected law, since the powers of $\calP$ are uniformly
+bounded there by two. Indeed every iterate selects one of $\pm x$ or
+a possibly reflected fresh draw. Thus the geometric series applies as
+$aj>1$. In particular a formal solution with the specified first two
+coefficients and polynomial coefficients of higher orders is unique.
+
+\begin{proposition}\label{unique}
+For each $1/2<a<1$, at most one centered square-integrable innovation
+law gives $L\sim N(0,1)$. Such a law is symmetric, unbounded, and satisfies
+$\E\xi_1^2=(2a-1)\G(2a)$.
+\end{proposition}
+\begin{proof}
+By \eqref{mean} and conditional Jensen, all absolute moments of $\xi_1$
+are bounded by those of $\G(1+a)|L|$. Hence $\mu$ is moment determinate.
+By induction in \eqref{rec}, $m_j$ is polynomial of degree $j$ with a
+strictly positive leading coefficient depending only on the parameters.
+Its other coefficients depend only on innovation moments through order
+$j$. Indeed $\calP$ acts on $x^j$ by the positive multiplier $\alpha$
+for even $j$ and $a$ for odd $j$, plus a constant. Thus the leading
+coefficient on the right is positive and division by $aj-\alpha$
+or $aj-a$ preserves the sign. Inverting on polynomials gives the same
+solution as above.
+
+For clarity, if two laws have the same moments below order $j$, the
+right side of \eqref{rec} is the same polynomial for both. So the
+two $m_j$ differ only by a constant, since $aj>\alpha$. If their
+averages are also the same, then the fresh term in $\calP m_j$ is the
+same, so the constant difference vanishes. The common positive leading
+coefficient now forces equality of the order $j$ innovation moments.
+Induction from the Gaussian moments proves uniqueness. Reflection then
+gives symmetry. At order two, averaging \eqref{rec} yields
+$(2a-1)\G(1+2a)/2=a\E\xi_1^2$.
+
+If the innovations are bounded by $K$, the differences of $c_n T_n$ are
+bounded by $2K c_{n+1}$. Up to time $m$ their absolute bounds sum to
+$O_K(m^{1-a})$. The remaining martingale has $L^m$ norm at most
+$C K\sqrt{m}(\sum_{n>m}c_n^2)^{1/2}$ by the exponential martingale
+inequality for bounded differences, integrated over the tail. Thus
+$\|L\|_m=O_K(m^{1-a})$, which excludes a standard normal limit.
+\end{proof}
+
+\section{The change of variable for fresh innovations}\label{inverse}
+
+We use $\calR_\lambda$ for the unique formal series with constant and
+linear coefficients one solving
+\begin{equation}\label{pure}
+ \calR_\lambda(z)+\lambda z\calR'_\lambda(z)
+ =\calR_\lambda(z)\left(\frac{1+\lambda}{2}\calR_\lambda(z)
+                    +\frac{1-\lambda}{2}\calR_\lambda(-z)\right),
+ \qquad 1/2<\lambda\le1 .
+\end{equation}
+This is \eqref{treeeq} with full reinforcement, parameter $r=\lambda$
+and first step $+1$, using $z=\I t$. At $\lambda=1$ it is $(1-z)^{-1}$.
+
+Let $G$ be the Cauchy transform, in right half-plane coordinates, of a
+symmetric real variable $R_a$ with moments
+\[
+ G(w)=\E\frac1{w-\I R_a},\qquad
+ \E R_a^{2n}=\frac{\G(1+2an)}{2^n n!}.
+\]
+Then the expansion of $wG(w)$ at positive infinity in powers of $t=1/w$
+is exactly the desired average series $g(t)$ for a standard normal limit.
+All expansions at infinity used below hold to every finite order. We do
+not require the resulting infinite series to converge.
+
+Put $q=1/r$, $\delta=(1-\alpha)/a$ and, initially for $w>0$, define
+\begin{align}
+ D(w)&=\exp\left(\delta\left[\log w-\E\log(w-\I R_a)\right]\right),
+                                                              \label{D}\\
+ b(w)&=w^q-q\int_w^\infty v^{q-1}(D(v)-1)\,\dd v,\qquad
+ P(w)=b(w)^r,\qquad K(w)=wP'(w)/P(w).                 \label{b}
+\end{align}
+The logarithm is principal. Symmetry gives $0<D\le1$ and
+$D(w)=1+O(w^{-2})$ at infinity, so $b>0$ as $q<2$.
+In particular $P(w)\sim w$, $K(w)=1+O(w^{-2})$.
+Series for $G$ follow by finite geometric expansion and moment bounds.
+Since $D'/D=\delta(1/w-G)$ and $b'=q w^{q-1}D$, integrating from
+infinity gives expansions of $D,P/w,K$ in even powers of $1/w$, with
+the corresponding differentiated expansions from the same identities.
+
+For a symmetric innovation $\xi$ with all moments, suppose a real
+symmetric random variable $H$ with all moments satisfies
+\begin{align}
+ \E H^{2n}&=[z^{2n}]\calR_r(z)\,\E \xi^{2n}\qquad(n\ge0),\label{splitmom}\\
+ \calH(P(w))P'(w)&=G(w),\qquad
+ \calH(z)=\E\frac1{z-\I H}                                   \label{change}
+\end{align}
+for positive $w$ sufficiently large. In \eqref{splitmom}, the bracket
+denotes coefficient extraction. Then the limit with innovations distributed
+as $\xi$ is standard normal. Indeed, set
+\begin{equation}\label{ansatz}
+ F_x(t)=K(w)\calR_r\big(\I x/P(w)\big),\qquad w=1/t ,
+\end{equation}
+as a formal series. Its first terms are $1+\I tx$. Averaging coefficient
+by coefficient using \eqref{splitmom} gives $K(w)P(w)\calH(P(w))=wG(w)$.
+Logarithmic differentiation of $K=w^q D/b$ gives
+\[
+ at\frac{\dd}{\dd t}\log K(1/t)=\alpha K+(1-\alpha)wG(w)-1,\qquad
+ t\frac{\dd}{\dd t}\log\big(1/P(1/t)\big)=K.
+\]
+Substitution of \eqref{pure} and $a=\alpha r$ now gives \eqref{treeeq}.
+By \eqref{rec} these are the actual moment coefficients. Thus $L$ has
+the Gaussian moments, which determine its law.
+
+\subsection{The input transform}
+
+Take a positive stable variable $W_\beta$ with
+$\E e^{-uW_\beta}=\exp(-u^\beta)$ for $u\ge0$ and an independent fair
+sign $\sigma$. Use
+\[
+ \beta=\frac1{2a},\qquad R_a=\frac{\sigma}{\sqrt{2 W_\beta}},\qquad
+ L_a(y)=\int_0^\infty e^{-yu-u^{2a}/2}\,\dd u .
+\]
+The gamma integral gives
+$\E W_\beta^{-s}=\G(1+s/\beta)/\G(1+s)$ for $s>0$ and hence the
+required moments. For a standard exponential $\calE$ and a standard
+normal $N$, with independent factors in each product,
+\[
+ \calE R_a\eqd \calE^a N .
+\]
+Indeed the absolute moments of both products for every real $s>0$ equal
+$\G(1+as)\G(1+s)/(2^{s/2}\G(1+s/2))$ by the duplication formula.
+Equality on an open interval determines the laws of the logarithms
+by exponential tilting. Symmetry proves the identity. Taking characteristic
+functions at $1/w$ gives, for $w>0$,
+\begin{equation}\label{input}
+ wG(w)=\int_0^\infty e^{-u-u^{2a}/(2w^2)}\,\dd u
+       =w^{1/a}L_a(w^{1/a}).
+\end{equation}
+The last expression continues analytically to the slit plane since
+$2a>1$ and $L_a$ is entire.
+
+Write $f_a$ for the symmetric density of $R_a$ and
+$\overline F_a(x)=\Pp(R_a>x)$. We will use, uniformly for $a$ close to
+one and $x$ sufficiently large,
+\begin{equation}\label{mills}
+ \int_x^\infty v^{q-1}\overline F_a(v)\,\dd v
+ \le C x^q\overline F_a(x),\qquad
+ \overline F_a(x)\le C f_a(x)/x,\qquad x f_a(x)\ \text{decreasing}.
+\end{equation}
+For completeness, Kanter's representation \cite{Ka} gives
+\[
+ |R_a|\eqd A_\beta(U)\calE^{1/k},\qquad k=2\beta/(1-\beta)\ge2,\quad
+ A_\beta(u)=2^{-1/2}\left(
+ \frac{\sin u}{(\sin\beta u)^\beta
+                  (\sin((1-\beta)u))^{1-\beta}}\right)^{1/(2\beta)}
+\]
+with $U$ uniform on $(0,\pi)$ independent of $\calE$. The factor
+$A_\beta$ is bounded above uniformly near $\beta=1/2$ by concavity of
+sine on $[0,\pi]$. Conditionally on $A_\beta=A$, the positive tail is
+$\tfrac12 e^{-(x/A)^k}$ and the positive density is this tail times
+$kx^{k-1}/A^k$. Thus $f_a$ is continuous and positive for $x>0$.
+The conditional multiplier is at least $cx$ for large $x$ and the
+conditional $x$ times density decreases once $x>A$. The conditional
+tail at $v\ge x$ is at most its value at $x$ times
+$\exp(-c(v^2-x^2))$ for large $x$. Integration proves \eqref{mills}.
+
+\subsection{The output transform}
+
+\begin{theorem}\label{output}
+When $\alpha,r$ are sufficiently close to one, allowing either or both
+to equal one, there is a symmetric probability density $h$ on $\R$ with
+all moments and with transform $\calH$ satisfying \eqref{change}.
+It is positive off zero. For the density
+\[
+ f(s)=e^{-s/2}h(e^{-s/2})\qquad(s\in\R)
+\]
+of $-2\log|H|$, put $\gamma=q/2=1/(2r)$. Uniformly in the parameters,
+\begin{align}
+ f(s)&=k_0 e^{-\gamma s}+O(e^{-2\gamma s}),\qquad
+ f(s)\asymp e^{-\gamma s}\quad(s\ge0),\qquad k_0\asymp1,   \label{right}\\
+ f(s-u)&\le C f(s)\qquad(s\le0,\ u\ge0).                   \label{left}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+We construct the analytic function $\calH$ first and then recover its
+density on the imaginary axis. The inverse variable needed near zero
+differs from the convenient one at infinity.
+
+\smallskip
+\noindent\emph{Bounded arguments.}
+Set $y=w^{1/a}$ and $B(y)=b(y^a)$ on the positive ray. Equations
+\eqref{D}, \eqref{b} and \eqref{input} give
+\begin{equation}\label{B}
+ B'(y)=\alpha y^{\alpha-1}D(y^a),\qquad
+ B''(y)=-(1-\alpha)L_a(y)B'(y).
+\end{equation}
+The second identity extends $B$ to an entire function. Indeed $B'$ is
+$B'(1)$ times the exponential of $-(1-\alpha)\int_1^y L_a(v)\,\dd v$.
+As $(\alpha,r)\to(1,1)$, the functions $B,B'$ tend to $y,1$ uniformly
+on every fixed disk. This follows from \eqref{B}, dominated convergence
+for $L_a$ and $B(1),B'(1)\to1$ in \eqref{b}, where
+$|D(v)-1|\le C\delta v^{-2}$ for $v\ge1$.
+
+On any prescribed fixed disk there is therefore an analytic inverse
+$Y$ of $B$ close to the identity, for parameters sufficiently close
+to one. Apply Rouch\'e's theorem on a larger disk and use $B'\to1$.
+For any fixed $R>1$ we can thus define on $|z|<2R$, $\re z>0$,
+\begin{equation}\label{bounded}
+ \calH(z)=\alpha z^{q-1}L_a\big(Y(z^q)\big)Y'(z^q).
+\end{equation}
+Here and below powers are principal on the right half-plane.
+This gives \eqref{change} where $z=P(w)$ on the positive ray within the
+inverse chart, by $z^q=B(y)$ and $G(w)\dd w=a L_a(y)\dd y$.
+It extends continuously to the imaginary axis and at zero has expansion
+\[
+ \calH(z)=z^{q-1}\big(c_0+O(|z|^q)\big),\qquad
+ c_0=\alpha L_a(Y(0))Y'(0)\longrightarrow L_1(0)>0 .
+\]
+Consequently $\re\calH(\I x)>0$ for all sufficiently small $x>0$,
+uniformly, since $\cos((q-1)\pi/2)$ stays positive. On the remainder of
+any fixed compact interval of positive $x$, the real part tends uniformly
+to $\re L_1(\I x)=\sqrt{\pi/2}\exp(-x^2/2)$.
+
+\smallskip
+\noindent\emph{The inverse at infinity.}
+In a fixed sector $|\arg w|<\pi/2+\pi/16$ we have
+\begin{equation}\label{sector}
+ G(w)=1/w+O(|w|^{-3}),\qquad |w|\to\infty.
+\end{equation}
+For $\im w\ge0$ rotate the integration ray of $L_a$ through $-\pi/6$,
+using the principal power of $u$. The large arc vanishes since
+$\re(u^{2a})\ge |u|^{2a}/2$ there. Along the ray,
+$\re(w^{1/a}u)\ge c|w|^{1/a}|u|$ for $a$ close to one.
+Replacing $\exp(-u^{2a}/2)$ by one costs $O(|w|^{-1/a-2})$ in $L_a$.
+The lower sector follows by conjugation. This proves \eqref{sector}.
+Continue $\log D$ by integrating $\delta(1/w-G)$ from infinity, and
+then $b$ by \eqref{b} along rays. The integrals agree with the original
+functions and are analytic by the decay on circular arcs. We obtain
+\begin{equation}\label{far}
+ D=1+O(\delta |w|^{-2}),\quad b/w^q=1+O(\delta |w|^{-2}),\quad
+ P=w+O(\delta |w|^{-1}),\quad P'=1+O(\delta |w|^{-2}),
+\end{equation}
+where $P=w(b/w^q)^r$. In a slightly smaller sector still containing the
+closed right half-plane away from zero, $P$ has an analytic inverse
+$W(z)=z+O(\delta/|z|)$ for $|z|>R$ with $R$ large and fixed.
+Indeed on $|w-z|=c|z|$ with small fixed $c>0$, Rouch\'e's theorem
+gives a unique simple root of $P(w)=z$ inside, and \eqref{far} gives its
+distance to $z$. These local inverses agree by uniqueness.
+There set
+\[
+ \calH(z)=G(W(z))/P'(W(z)).
+\]
+This agrees with \eqref{bounded} by equality on the positive overlap
+and analyticity. We first fix the exterior radius and then take the
+parameter neighborhood small enough for the bounded construction.
+In particular $\calH(z)=1/z+O(|z|^{-3})$ and
+$\calH'(z)=O(|z|^{-2})$ uniformly up to the imaginary axis by Cauchy's
+estimate in a sector.
+
+\smallskip
+\noindent\emph{Relative estimates at the boundary.}
+The estimate by powers of $|z|$ does not control the sign of the
+exponentially small real part at $\I x$. For large $x>0$, the boundary
+values from the right satisfy
+\begin{equation}\label{edgedata}
+ \re G(\I x)=\pi f_a(x),\qquad
+ \im\log D(\I x)=\delta\pi\overline F_a(x).
+\end{equation}
+The first equality is the Poisson kernel limit. The second follows by
+bounded convergence of arguments in \eqref{D}, since the argument of
+$\I(x-R_a)$ is $\pi/2$ or $-\pi/2$. Our continuations agree with the
+original integrals on the right by analytic uniqueness. Along the vertical
+ray \eqref{b} gives
+\[
+ \frac{b(\I x)}{(\I x)^q}
+   =1-qx^{-q}\int_x^\infty v^{q-1}(D(\I v)-1)\,\dd v .
+\]
+By \eqref{mills} and \eqref{edgedata}, the imaginary part of this ratio
+is $O(\delta\overline F_a(x))$. It lies near one by \eqref{far}.
+Taking its $r$-th power and using $P'=D(P/w)^{1-q}$ gives
+\[
+ |\re P(\I x)|\le C\delta x\overline F_a(x),\qquad
+ |\im P'(\I x)|\le C\delta\overline F_a(x).
+\]
+Set $l(x)=\im P(\I x)$. Then $l(x)\sim x$ and $l'(x)=\re P'(\I x)\to1$
+uniformly. Moving horizontally from $P(\I x)$ to $\I l(x)$ costs
+$O(\delta\overline F_a(x)/x)$ in $\calH$ by the derivative estimate.
+At $P(\I x)$ use $\calH=G(\I x)/P'(\I x)$ and $|G(\I x)|\le C/x$.
+It follows that
+\begin{equation}\label{relative}
+ \re\calH(\I l(x))
+ =\pi f_a(x)\frac{\re P'(\I x)}{|P'(\I x)|^2}
+       +O\big(\delta\overline F_a(x)/x\big)\asymp f_a(x)
+\end{equation}
+by \eqref{mills}. In particular the real part is positive on both tails,
+using conjugation on the negative side. The remaining fixed interval is
+covered by the bounded construction, shrinking the parameter neighborhood
+once more.
+
+\smallskip
+\noindent\emph{Recovery of the density.}
+Define $h(x)=\pi^{-1}\re\calH(\I x)$. This even, continuous function
+is integrable with all moments by \eqref{relative}. Its Cauchy transform
+has real part given by the Poisson integral of $\pi h$. This agrees
+with $\re\calH$ by uniqueness of bounded harmonic extension in the right
+half-plane. Both transforms are real on the positive ray, so they agree
+as analytic functions. Since $z\calH(z)\to1$ along that ray, $h$ has
+mass one.
+
+The expansion at zero gives \eqref{right} with
+$k_0=c_0\cos((q-1)\pi/2)/\pi$, using compact convergence away from zero.
+For large $y=l(x)$, the quantity $yh(y)$ is comparable to $x f_a(x)$,
+which decreases by \eqref{mills}, and $l$ is increasing. Thus
+$y'h(y')\le C yh(y)$ for $y'\ge y$ sufficiently large. The same inequality
+for $y'\ge y\ge1$ follows by compact convergence on the interval left over.
+This is exactly \eqref{left}.
+\end{proof}
+
+\section{The factor for sign reversals}\label{signsection}
+
+We now study the series $\calR_r$ from \eqref{pure}. All functions in
+this section refer to the full-reinforcement walk with parameter $r$.
+The letters $A,B,D$ below denote its even part, odd part and squared
+odd part. Let $Y_r$ be its limit for initial step $+1$.
 
 We recall the formulas of Gu\'erin, Laulin, Raschel and Simon
-\cite[(2), (3), (12), (15) and (22)]{GLRS}. For $1/2<a<1$ write
+\cite[(2), (3), (12), (15) and (22)]{GLRS}. For $1/2<r<1$ write
 \begin{equation}\label{mom}
- \E Y_a^j=\frac{j!\,m_j}{\G(1+aj)},\quad
- \rho=\left[\frac{\G(1/2+1/(2a))\G(1-1/(2a))}{\sqrt\pi}\right]^a,\quad
- b=\frac{1}{2a},\quad c=\frac{2a}{1+a}.
+ \E Y_r^j=\frac{j!\,m_j}{\G(1+rj)},\quad
+ \rho=\left[\frac{\G(1/2+1/(2r))\G(1-1/(2r))}{\sqrt\pi}\right]^r,\quad
+ b=\frac{1}{2r},\quad c=\frac{2r}{1+r}.
 \end{equation}
 Here $m_0=m_1=1$ and for $j\ge2$,
 \[
- m_j=\frac{\sum_{l=1}^{j-1}d_l m_l m_{j-l}}{aj-d_j},
- \qquad d_j=\begin{cases}1&j\text{ even},\\a&j\text{ odd}.\end{cases}
+ m_j=\frac{\sum_{l=1}^{j-1}d_l m_l m_{j-l}}{rj-d_j},
+ \qquad d_j=\begin{cases}1&j\text{ even},\\r&j\text{ odd}.\end{cases}
 \]
-Let $M_a(x)=\sum_{j\ge0}m_j x^j$. It satisfies
+Let $M_r(x)=\calR_r(x)=\sum_{j\ge0}m_j x^j$. It satisfies
 \begin{equation}\label{ode}
- M_a(x)+ax M_a'(x)=\frac{1+a}{2}M_a(x)^2
-             +\frac{1-a}{2}M_a(x)M_a(-x).
+ M_r(x)+rx M_r'(x)=\frac{1+r}{2}M_r(x)^2
+             +\frac{1-r}{2}M_r(x)M_r(-x).
 \end{equation}
 We normalize the radius of convergence by putting
 \[
- A(w)=\frac{M_a(\sqrt w/\rho)+M_a(-\sqrt w/\rho)}2
+ A(w)=\frac{M_r(\sqrt w/\rho)+M_r(-\sqrt w/\rho)}2
       =\sum_{n\ge0}\frac{m_{2n}}{\rho^{2n}}w^n,\qquad
- B(w)=\frac{M_a(\sqrt w/\rho)-M_a(-\sqrt w/\rho)}2 .
+ B(w)=\frac{M_r(\sqrt w/\rho)-M_r(-\sqrt w/\rho)}2 .
 \]
 The square $D(w)=B(w)^2$ is single valued near zero. Separating the two
 parities of \eqref{ode} gives
 \begin{equation}\label{odes}
- 2awA'=A^2+aD-A,\qquad 2awD'=2((1+a)A-1)D.
+ 2rwA'=A^2+rD-A,\qquad 2rwD'=2((1+r)A-1)D.
 \end{equation}
 
 \begin{theorem}\label{measure}
-For $a<1$ sufficiently close to one there is a probability measure
-$\nu_a$ on $[0,\infty)$ with
+For $r<1$ sufficiently close to one there is a probability measure
+$\nu_r$ on $[0,\infty)$ with
 \begin{equation}\label{lap}
- \int e^{-ns}\nu_a(\dd s)=m_{2n}/\rho^{2n},\qquad n=0,1,\ldots .
+ \int e^{-ns}\nu_r(\dd s)=m_{2n}/\rho^{2n},\qquad n=0,1,\ldots .
 \end{equation}
-More precisely, with $\eps=1-a$ and $\beta=3/4$,
+More precisely, with $\eps=1-r$ and $\beta=3/4$,
 \begin{equation}\label{split}
- \nu_a=c\delta_0+d e^{-bs}\dd s+r,\qquad
+ \nu_r=c\delta_0+d e^{-bs}\dd s+\omega,\qquad
  d/\eps\longrightarrow 1/2,\qquad
- \int_0^\infty e^{\beta s}|r|(\dd s)=O(\eps),
+ \int_0^\infty e^{\beta s}|\omega|(\dd s)=O(\eps),
 \end{equation}
-where $r$ is a signed measure. For every $1/2<a<1$, the full sequence
+where $\omega$ is a signed measure. For every $1/2<r<1$, the full sequence
 $(m_j)_{j\ge0}$ is not a Hamburger moment sequence.
 \end{theorem}
 
@@ -172,28 +547,28 @@ moment representation. The last statement settles the numerical
 observation in \cite[Remark 3.8]{GLRS}. We prove it first.
 
 \subsection{The singularity at one}
-For $0<w<1$ set $y=\rho^{1/a}(w^{-b}-1)$. In terms of the reciprocal
+For $0<w<1$ set $y=\rho^{1/r}(w^{-b}-1)$. In terms of the reciprocal
 $u$ of the function $G$ in \cite[Proposition 3.2]{GLRS}, evaluated at
 $\sqrt w/\rho$, the integral and generating functions there read
 \begin{align}
- y&=\frac1a\int_0^u\frac{v^{1/a}}{\sqrt{1+v^2}}\,\dd v
-   =\frac{u^{1+1/a}}{1+a}f_a(u^2), \label{inverse}\\
- (A(w),B(w))&=\rho^{1/a} w^{-b}u^{-1-1/a}
+ y&=\frac1r\int_0^u\frac{v^{1/r}}{\sqrt{1+v^2}}\,\dd v
+   =\frac{u^{1+1/r}}{1+r}f_r(u^2), \label{invold}\\
+ (A(w),B(w))&=\rho^{1/r} w^{-b}u^{-1-1/r}
                       \big(\sqrt{1+u^2},1\big).\label{ab}
 \end{align}
 The power series of the integrand gives
-$f_a(v)=1-\frac{1+a}{2(3a+1)}v+O(v^2)$ near zero. If
-$z=((1+a)y)^c$, analytic inversion of $z=u^2 f_a(u^2)^c$
+$f_r(v)=1-\frac{1+r}{2(3r+1)}v+O(v^2)$ near zero. If
+$z=((1+r)y)^c$, analytic inversion of $z=u^2 f_r(u^2)^c$
 gives $u^2=z+O(z^2)$. The radii and bounds in these analytic expansions
-can be chosen uniformly near $a=1$ by the inverse function theorem with
+can be chosen uniformly near $r=1$ by the inverse function theorem with
 parameter. In particular
 \begin{equation}\label{local}
- (A,B)=\frac{w^{-b}}{(1+a)(w^{-b}-1)}
-     \big(P_a(z),Q_a(z)\big),
+ (A,B)=\frac{w^{-b}}{(1+r)(w^{-b}-1)}
+     \big(P_r(z),Q_r(z)\big),
 \quad
  \begin{cases}
- P_a(z)=1+\dfrac{a}{3a+1}z+O(z^2),\\[2pt]
- Q_a(z)=1-\dfrac{1+a}{2(3a+1)}z+O(z^2).
+ P_r(z)=1+\dfrac{r}{3r+1}z+O(z^2),\\[2pt]
+ Q_r(z)=1-\dfrac{1+r}{2(3r+1)}z+O(z^2).
  \end{cases}
 \end{equation}
 The powers are positive for $w<1$ close to one, and extend analytically
@@ -203,34 +578,34 @@ If the $m_j$ were the moments of a real variable, its rescaling by
 $1/\rho$ would have a law $\sigma$ supported on $[-1,1]$, by the radius
 of convergence of $A$ (also \cite[Theorem 3.1]{GLRS}). For $0<x<1$,
 \[
- M_a(x/\rho)=\int_{-1}^1\frac{\sigma(\dd v)}{1-xv}.
+ M_r(x/\rho)=\int_{-1}^1\frac{\sigma(\dd v)}{1-xv}.
 \]
 Multiplication by $1-x$ and dominated convergence show that the mass at
 one is $c$, by \eqref{local} with $w=x^2$. But the linear coefficient
-of $P_a+Q_a$ is $(a-1)/(2(3a+1))<0$ and $c<1$. Consequently
-$M_a(x/\rho)-c/(1-x)\to-\infty$ as $x\uparrow1$, contradicting positivity
+of $P_r+Q_r$ is $(r-1)/(2(3r+1))<0$ and $c<1$. Consequently
+$M_r(x/\rho)-c/(1-x)\to-\infty$ as $x\uparrow1$, contradicting positivity
 of the remaining integral. This proves the last assertion of
 Theorem~\ref{measure}.
 
 \subsection{Continuation of the even part}
 We establish the analytic continuation used below, including control
-near infinity. At $a=1$ one has $\rho=1$,
+near infinity. At $r=1$ one has $\rho=1$,
 \[
  M_1(x)=(1-x)^{-1},\qquad A(w)=(1-w)^{-1},\qquad D(w)=w/(1-w)^2.
 \]
-For $a$ in a neighborhood of one, the recurrence for $m_j$ gives an
-analytic germ of $A,D$ at zero depending analytically on $a$. Indeed,
-for complex $a$ close to one, $|aj-d_j|\ge c_0 j$ for $j\ge2$, so a
+For $r$ in a neighborhood of one, the recurrence for $m_j$ gives an
+analytic germ of $A,D$ at zero depending analytically on $r$. Indeed,
+for complex $r$ close to one, $|rj-d_j|\ge c_0 j$ for $j\ge2$, so a
 constant multiple of the Catalan recursion majorizes the coefficients
-from $j=1$ onward. Use the branch of $\rho$ equal to one at $a=1$.
+from $j=1$ onward. Use the branch of $\rho$ equal to one at $r=1$.
 
 On any fixed bounded portion of $\sli$ separated from $w=1$, this
-germ extends for $a$ sufficiently close to one, up to each bank of
+germ extends for $r$ sufficiently close to one, up to each bank of
 the cut separately. Here are details of the continuation argument.
 Remove a small disk about one, slit the remaining disk of large radius
 along the positive real ray from one, and retain separate upper and lower
 edges. Away from the disk of the germ at zero, \eqref{odes} has holomorphic
-right sides after division by $2aw$. At $a=1$ its rational solution is
+right sides after division by $2rw$. At $r=1$ its rational solution is
 bounded on this compact region. Local analytic dependence for the ordinary
 differential equations continues the germ along any fixed finite chain of
 disks in the region, also into a disk across either edge. To see that a
@@ -248,15 +623,15 @@ agreement on the interval to its left.
 For infinity put $x=(-w)^{-b}$ with $|\arg(-w)|<\pi$, and set
 $A=xH(x)$, $D=x^2 K(x)$. System \eqref{odes} reduces to
 \begin{equation}\label{regular}
- H'=-H^2-aK,\qquad K'=-2(1+a)HK .
+ H'=-H^2-rK,\qquad K'=-2(1+r)HK .
 \end{equation}
-At $a=1$ the solution is $H=x/(1+x^2)$, $K=-1/(1+x^2)^2$.
+At $r=1$ the solution is $H=x/(1+x^2)$, $K=-1/(1+x^2)^2$.
 Take initial data at a fixed large negative $w=-R$, covered by the
 bounded continuation above. In the $x$ coordinate the initial point is
 $R^{-b}$ and the data tend to those of the rational solution.
 Since \eqref{regular} is regular at zero, there is a common disk
 $|x|<r_0$ about zero on which the solutions are analytic and depend
-analytically on $a$. Explicitly, the polynomial system has a uniform
+analytically on $r$. Explicitly, the polynomial system has a uniform
 positive existence radius for data of norm at most three. Take $R$ so
 large that $R^{-1/2}$ is less than a quarter of this radius, then perform
 the bounded continuation out to $2R$ and shrink the parameter neighborhood.
@@ -268,11 +643,11 @@ there, uniformly up to both edges.
 \subsection{The density on the cut}
 Put
 \[
- j_a(s)=\pi^{-1}\im A(e^s+\I 0),\qquad s>0 .
+ j_r(s)=\pi^{-1}\im A(e^s+\I 0),\qquad s>0 .
 \]
 On compact subintervals of $(0,\infty)$ we have the uniform limit
 \begin{equation}\label{first}
- \lim_{a\uparrow1}\frac{j_a(s)}{1-a}
+ \lim_{r\uparrow1}\frac{j_r(s)}{1-r}
    =\frac{e^{s/2}}{2(1+e^{s/2})^2}.
 \end{equation}
 To verify it, expand $M_{1-\eps}(x)=(1-x)^{-1}+\eps g(x)+O(\eps^2)$
@@ -289,89 +664,82 @@ This gives \eqref{first} by the analytic dependence just proved.
 
 Two estimates make the positivity uniform. At the upper edge near one,
 $z$ in \eqref{local} has argument $-\pi c$ and modulus comparable to
-$s^c$. Since $P_a$ has real coefficients with uniform analytic bounds and
+$s^c$. Since $P_r$ has real coefficients with uniform analytic bounds and
 $|\sin(k\pi c)|\le k\sin(\pi c)$ for integers $k\ge1$,
 \[
- \im P_a(z)=-\sin(\pi c)|z|
-       \left(\frac{a}{3a+1}+O(|z|)\right).
+ \im P_r(z)=-\sin(\pi c)|z|
+       \left(\frac{r}{3r+1}+O(|z|)\right).
 \]
 The prefactor in \eqref{local} is negative on that edge. Hence for
 some fixed $s_0>0$,
 \begin{equation}\label{small}
- 0< j_a(s)\le C\eps s^{c-1}\qquad(0<s<s_0).
+ 0< j_r(s)\le C\eps s^{c-1}\qquad(0<s<s_0).
 \end{equation}
 At the other end, $x=e^{-bs+\I\pi b}$ in \eqref{regular}, so
 \begin{equation}\label{big}
- j_a(s)=d e^{-bs}+O(\eps e^{-2bs}),\qquad
+ j_r(s)=d e^{-bs}+O(\eps e^{-2bs}),\qquad
  d=\pi^{-1}H(0)\sin(\pi b)
 \end{equation}
 for $s$ sufficiently large. Indeed the coefficients of $xH(x)$ are real
-and analytic in $a$. At $a=1$ its odd coefficients vanish, and its even
+and analytic in $r$. At $r=1$ its odd coefficients vanish, and its even
 powers have zero imaginary part on this ray. For the coefficient of
 $x^k$ with $k\ge2$, the product with $\sin(k\pi b)$ is thus bounded by
 $C\eps(1+k)r_1^{-k}$ by Cauchy's estimates on a fixed smaller disk
 of radius $r_1$. This proves the stated remainder. Since $H(0)=0$ at
-$a=1$, $d/\eps$ has a limit. Multiply \eqref{big} by $e^{bs}/\eps$,
-first take $a\uparrow1$ at fixed large $s$ using \eqref{first}, and then
+$r=1$, $d/\eps$ has a limit. Multiply \eqref{big} by $e^{bs}/\eps$,
+first take $r\uparrow1$ at fixed large $s$ using \eqref{first}, and then
 let $s\to\infty$. The limit is $1/2$.
 
 It follows from \eqref{small}, \eqref{big} and \eqref{first} on the
-intervening compact interval that $j_a>0$ everywhere for $a<1$ sufficiently
+intervening compact interval that $j_r>0$ everywhere for $r<1$ sufficiently
 close to one. Apply Cauchy's formula to $A(w)-c/(1-w)$ around the cut.
 The small circle vanishes by \eqref{local}, since the remainder is
 $O(1+|1-w|^{c-1})$, and the large circle vanishes by the estimate at infinity.
 The two conjugate edge values, with the substitution $v=e^s$, give
 \begin{equation}\label{stieltjes}
- A(w)=\frac{c}{1-w}+\int_0^\infty \frac{j_a(s)}{1-we^{-s}}\,\dd s .
+ A(w)=\frac{c}{1-w}+\int_0^\infty \frac{j_r(s)}{1-we^{-s}}\,\dd s .
 \end{equation}
-At zero this gives total mass one for $\nu_a=c\delta_0+j_a(s)\dd s$.
+At zero this gives total mass one for $\nu_r=c\delta_0+j_r(s)\dd s$.
 Expanding for $|w|<1$ proves \eqref{lap}. Equations
 \eqref{small}--\eqref{big} and the compact-interval estimate give
 \eqref{split} because $2b>\beta$. This completes the proof of
 Theorem~\ref{measure}.
 
-\section{Removing an independent factor from a positive stable law}
 
-Let $W_b$ have Laplace transform $\E e^{-uW_b}=e^{-u^b}$ for $u\ge0$,
-and let $f_b$ be the density of $\log W_b$. We show that
-\begin{equation}\label{deconv}
- f_b=\nu_a*h_a
-\end{equation}
-for a probability density $h_a$ on $\R$. Here $*$ denotes ordinary
-additive convolution. The same $b=1/(2a)$ occurs in the leading tail
-of $f_b$ and in \eqref{split}.
-
-\begin{lemma}\label{stable}
-For $b$ sufficiently close to $1/2$ from above, uniformly for $x\ge0$,
+\begin{corollary}[A factorization of the absolute limit]\label{ml}
+Let $M^{\rm ML}_r=W_r^{-r}$ be a Mittag--Leffler variable, where
+$\E e^{-uW_r}=e^{-u^r}$. For $r<1$ sufficiently close to one,
 \[
- f_b(x)=k_b e^{-bx}+O(e^{-2bx}),\qquad
- k_b=\frac{\G(1+b)\sin(\pi b)}{\pi},\qquad
- f_b(x)\asymp e^{-bx}.
+ |Y_r|\eqd \rho e^{-V/2}M^{\rm ML}_r,\qquad V\sim\nu_r,
 \]
-For $x\le0$ and $s\ge0$, $f_b(x-s)\le C f_b(x)$ with $C$ independent of
-$b,x,s$.
-\end{lemma}
+with independent factors on the right. For no $1/2<r<1$ can $Y_r$
+itself be expressed in law as the product of $M^{\rm ML}_r$ and an
+independent real random variable.
+\end{corollary}
+
 \begin{proof}
-The Humbert--Pollard expansion \cite[(9)]{Si}, after the logarithmic
-change of variables, is
-\[
- f_b(x)=\sum_{k\ge1}
- \frac{(-1)^{k-1}\G(1+bk)\sin(\pi bk)}{\pi k!}e^{-bkx}.
-\]
-Stirling's formula gives uniform absolute convergence for $b\in[1/2,3/5]$
-for $x$ bounded below. The first term gives the stated tail expansion.
-As $b\downarrow1/2$, the densities converge uniformly on compact sets to
-\[
- f_{1/2}(x)=(2\sqrt{\pi})^{-1}e^{-x/2}\exp(-e^{-x}/4).
-\]
-This last density is strictly positive, proving the two-sided bounds
-on $[0,\infty)$ together with the expansion.
-By Kanter's unimodality theorem for $\log W_b$ \cite[Theorem 4.1]{Ka},
-$f_b$ is nondecreasing to the left of a mode. Choose $L>0$ with
-$f_{1/2}(-L)<f_{1/2}(0)$. The strict inequality persists for nearby $b$,
-so $f_b$ is nondecreasing on $(-\infty,-L]$. Uniform upper and positive
-lower bounds on $[-L,0]$ finish the proof.
+The same gamma integral gives $\E[(M^{\rm ML}_r)^j]=j!/\G(1+rj)$.
+Hence \eqref{lap} identifies every even moment in the displayed
+factorization. The right side is bounded by $\rho M^{\rm ML}_r$ and has
+all exponential moments, since $\sum_{j\ge0}u^j/\G(1+rj)$ is entire.
+The symmetrizations thus agree by moment determinacy, and taking absolute
+values gives the identity. A factorization of the signed variable would
+force the independent real factor to have every absolute moment finite
+by independence and Tonelli's theorem. Its moments would be $m_j$ by
+\eqref{mom}, contrary to Theorem~\ref{measure}.
 \end{proof}
+
+\section{Removing the independent factor}
+
+We use the notation of Theorem~\ref{measure} with $r<1$ sufficiently close
+to one. Thus $b=1/(2r)=\gamma$, $\eps=1-r$, $\beta=3/4$ and
+$\omega$ is the signed remainder in \eqref{split}. With $f$ from
+Theorem~\ref{output} we seek a probability density $h_*$ on $\R$ such that
+\begin{equation}\label{deconv}
+ f=\nu_r*h_* .
+\end{equation}
+Here $*$ means additive convolution. The leading exponential in
+\eqref{right} has exactly the same rate $b$ as the one in \eqref{split}.
 
 For $\lambda>0$ let $E_\lambda$ denote the finite measure with density
 $e^{-\lambda s}\ind_{\{s\ge0\}}$. Use the norm
@@ -382,52 +750,52 @@ measures on the half-line. It is submultiplicative for convolution.
 There are $\theta=O(\eps)$, $\theta>0$, and a signed measure $U$ on
 $[0,\infty)$ with $\|U-\delta_0\|_\beta=O(\eps)$ such that
 \[
- U*(\delta_0-\theta E_{b+\theta})*\nu_a=\delta_0 .
+ U*(\delta_0-\theta E_{b+\theta})*\nu_r=\delta_0 .
 \]
 \end{lemma}
 \begin{proof}
 Use \eqref{split} and choose $\theta$ solving
 \[
- d=\theta\left(c+\int e^{(b+\theta)s}r(\dd s)\right).
+ d=\theta\left(c+\int e^{(b+\theta)s}\omega(\dd s)\right).
 \]
 There is a solution between zero and $2d$ for small $\eps$ by continuity,
 since the parenthesis is $1+O(\eps)$ there and $b+2d<\beta$.
 Set $\lambda=b+\theta$. The identity
 $\theta E_\lambda*E_b=E_b-E_\lambda$ gives
 \[
- (\delta_0-\theta E_\lambda)*\nu_a
- = c\delta_0+r+
- \theta e^{-\lambda s}\left(\int_{(s,\infty)} e^{\lambda u}r(\dd u)\right)\dd s
+ (\delta_0-\theta E_\lambda)*\nu_r
+ = c\delta_0+\omega+
+ \theta e^{-\lambda s}\left(\int_{(s,\infty)} e^{\lambda u}\omega(\dd u)\right)\dd s
  \quad\text{on } [0,\infty).
 \]
-The last measure has norm at most $\theta\|r\|_\beta/(\beta-\lambda)$
+The last measure has norm at most $\theta\|\omega\|_\beta/(\beta-\lambda)$
 by integration in the other order. The whole expression therefore differs
 from $\delta_0$ by $O(\eps)$ in this norm. Its convolution inverse $U$
 exists by the geometric series and has the asserted bound.
 \end{proof}
 
 \begin{proposition}\label{positive}
-For $a<1$ sufficiently close to one,
-$h_a=U*(f_b-\theta E_{b+\theta}*f_b)$ is a strictly positive density
+For $r<1$ and $\alpha\le1$ sufficiently close to one,
+$h_*=U*(f-\theta E_{b+\theta}*f)$ is a strictly positive density
 satisfying \eqref{deconv}.
 \end{proposition}
 \begin{proof}
-Write $\lambda=b+\theta$ and $g=f_b-\theta E_\lambda*f_b$. For $x\le0$,
-Lemma~\ref{stable} gives $g(x)=f_b(x)(1+O(\theta))$. For $x\ge0$,
+Write $\lambda=b+\theta$ and $g=f-\theta E_\lambda*f$. For $x\le0$,
+Theorem~\ref{output} gives $g(x)=f(x)(1+O(\theta))$. For $x\ge0$,
 \[
- g(x)=f_b(x)-\theta e^{-\lambda x}
-                \int_{-\infty}^x e^{\lambda u}f_b(u)\,\dd u .
+ g(x)=f(x)-\theta e^{-\lambda x}
+                \int_{-\infty}^x e^{\lambda u}f(u)\,\dd u .
 \]
 The integral over $u<0$ is bounded by one. On $[0,x]$ the leading part
-of the integral is $k_b(e^{\theta x}-1)/\theta$, with bounded error since
+of the integral is $k_0(e^{\theta x}-1)/\theta$, with bounded error since
 $2b-\lambda$ stays positive. Thus
 \[
  g(x)=e^{-\lambda x}
-       \left(k_b+O(\theta)+O(e^{-(2b-\lambda)x})\right).
+       \left(k_0+O(\theta)+O(e^{-(2b-\lambda)x})\right).
 \]
 This gives $g(x)\asymp e^{-\lambda x}$ for $x$ above a fixed large
 constant. On the intervening compact interval the same comparison follows
-from $g=f_b+O(\theta)$ and Lemma~\ref{stable}.
+from $g=f+O(\theta)$ and Theorem~\ref{output}.
 Consequently $g>0$ and
 \[
  g(x-s)\le C e^{\beta s}g(x)\qquad(x\in\R,\ s\ge0).
@@ -436,78 +804,30 @@ For $x-s<0<x$ use boundedness on the negative half-line and $s>x$.
 It follows that $|U*g(x)-g(x)|\le C\|U-\delta_0\|_\beta g(x)$,
 proving positivity. All convolutions are between finite measures or
 integrable densities, so Lemma~\ref{inverselem} gives \eqref{deconv}.
-Integrating shows that $h_a$ has mass one.
+Integrating shows that $h_*$ has mass one.
 \end{proof}
-
-\section{The initial law}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Take $Z$ with density $h_a$ as in Proposition~\ref{positive} and an
-independent fair sign $\sigma$. Define
-\begin{equation}\label{innovation}
- \xi_1=\frac{\sigma}{\sqrt{2}\rho}\exp(-Z/2),
-\end{equation}
-independently of the walk's choices, and use i.i.d.\ copies for the
-innovation sequence. This law is symmetric and absolutely continuous.
-For $n\ge1$ the gamma integral and Tonelli's theorem give
+For $r<1$, let $Z$ have density $h_*$ from Proposition~\ref{positive}
+and take $V\sim\nu_r$ independently of $Z$. For $r=1$, put $\rho=1$,
+$V=0$ and take $Z$ with density $f$. In both cases
 \[
- \E W_b^{-n}=\frac1{\G(n)}\int_0^\infty u^{n-1} e^{-u^b}\,\dd u
- =\frac{\G(1+2an)}{n!}.
+ -2\log|H|\eqd V+Z,\qquad
+ \E e^{-nV}=\rho^{-2n}[z^{2n}]\calR_r(z)\quad(n=0,1,\ldots).
 \]
-Since $\log W_b$ has the convolution law \eqref{deconv}, taking the
-Laplace transform at $n$ and using \eqref{lap} yields
+Indeed these are \eqref{deconv} and \eqref{lap} when $r<1$, and at
+$r=1$ we have $\calR_1(z)=1/(1-z)$. Choose the innovations as independent
+copies of
 \[
- \E e^{-n Z}=\frac{\rho^{2n}\G(1+2an)}{n!\,m_{2n}} .
+ \xi=\rho^{-1}\sigma e^{-Z/2}
 \]
-In particular $\xi_1$ has finite moments of all positive orders.
-From \eqref{factor}, \eqref{mom} and \eqref{innovation},
-\[
- \E L^{2n}
- =\frac{\G(1+2an)}{2^n n!\,m_{2n}}\,
-   \frac{(2n)!\,m_{2n}}{\G(1+2an)}
- =\frac{(2n)!}{2^n n!}.
-\]
-Odd moments vanish. The Gaussian distribution is moment determinate,
-so $L$ is standard normal.
-
-Finally, any independent initial step giving this product law must have
-the same even moments, by Tonelli's theorem. Moreover
-$\E|\xi_1|^{2n}\le \E|L|^{2n}/(\E|Y_a|^2)^n$ by Jensen's inequality
-and independence. The symmetrization of its absolute value therefore
-satisfies Carleman's condition. Its law determines the law of $|\xi_1|$,
-which proves uniqueness.
+where $\sigma$ is an independent fair sign. This law is symmetric and
+absolutely continuous. By independence and Tonelli's theorem,
+$\E e^{-nZ}=\E H^{2n}/\E e^{-nV}<\infty$ for each $n\ge1$.
+Consequently \eqref{splitmom} holds, and Theorem~\ref{output} gives
+\eqref{change}. The argument following \eqref{change} proves the standard
+normal limit. Proposition~\ref{unique} gives the remaining assertions.
 \end{proof}
-
-\begin{corollary}[A factorization of the absolute limit]\label{ml}
-Let $M^{\rm ML}_a=W_a^{-a}$ be a Mittag--Leffler variable, where
-$\E e^{-uW_a}=e^{-u^a}$. For $a<1$ sufficiently close to one,
-\[
- |Y_a|\eqd \rho e^{-V/2}M^{\rm ML}_a,\qquad V\sim\nu_a,
-\]
-with independent factors on the right. For no $1/2<a<1$ can $Y_a$
-itself be expressed in law as the product of $M^{\rm ML}_a$ and an
-independent real random variable.
-\end{corollary}
-
-\begin{proof}
-The same gamma integral gives $\E[(M^{\rm ML}_a)^j]=j!/\G(1+aj)$.
-Hence \eqref{lap} identifies every even moment in the displayed
-factorization. The right side is bounded by $\rho M^{\rm ML}_a$ and has
-all exponential moments, since $\sum_{j\ge0}u^j/\G(1+aj)$ is entire.
-The symmetrizations thus agree by moment determinacy, and taking absolute
-values gives the identity. A factorization of the signed variable would
-force the independent real factor to have every absolute moment finite
-by independence and Tonelli's theorem. Its moments would be $m_j$ by
-\eqref{mom}, contrary to Theorem~\ref{measure}.
-\end{proof}
-
-\begin{remark}
-The initial scale is essential. If $|\xi_1|\le K$ almost surely, then
-$\|L\|_{2n}\le K\|Y_a\|_{2n}=O(n^{1-a})$ by \cite[Theorem 3.1]{GLRS}
-and Stirling's formula. A nondegenerate Gaussian has $L^{2n}$ norm
-of order $\sqrt n$. This explains why no bounded choice of the initial
-step at full reinforcement can give the example above.
-\end{remark}
 
 \begin{thebibliography}{9}
 \bibitem{ABEF}
@@ -524,10 +844,5 @@ Numbering refers to \href{https://arxiv.org/abs/2409.06836v1}{arXiv:2409.06836v1
 M.~Kanter,
 \href{https://doi.org/10.1214/aop/1176996309}{Stable densities under change of scale and total variation inequalities},
 \emph{Ann. Probab.} \textbf{3} (1975), 697--707.
-\bibitem{Si}
-T.~Simon,
-\href{https://doi.org/10.1002/mana.201000062}{On the unimodality of power transformations of positive stable densities},
-\emph{Math. Nachr.} \textbf{285} (2012), 497--506.
-See also \href{https://arxiv.org/abs/1002.3813v3}{arXiv:1002.3813v3}.
 \end{thebibliography}
 \end{document}
