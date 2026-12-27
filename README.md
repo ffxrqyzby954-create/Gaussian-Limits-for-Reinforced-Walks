@@ -23,6 +23,6 @@ This revision extends the first version, which treated full reinforcement only. 
 
 Build the manuscript with `latexmk -pdf Gaussian_Reinforced_Walk.tex` using TeX Live. Run [momcheck.py](momcheck.py) with Python 3 and mpmath to compare the two moment recursions through order 32 for five parameter pairs. The checks do not certify a parameter range.
 
-This is an AI-assisted, unrefereed proof. Independent checks, especially of the analytic continuation and the uniform tail estimates, are welcome.
+This proof has not been peer reviewed. Independent checks, especially of the analytic continuation and the uniform tail estimates, are welcome.
 
 **Keywords** — elephant random walk, positive step reinforcement, Gaussian limit, superdiffusion, random recursive tree, positive stable law, deconvolution, Hausdorff moments, Hamburger moments.
